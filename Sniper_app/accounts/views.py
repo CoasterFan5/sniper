@@ -21,29 +21,35 @@ class SignUpView(CreateView):
         login(self.request, self.object)  # Log the user in after signup
         return response
 
+
 def profileview(request, username):
     # retrieve the UserProfile instance for the given username
     profile = get_object_or_404(UserProfile, user__username=username)
     # pass that shit along to the template
-    return render(request, 'accounts/profile.html', {'profile': profile})
+    return render(request, "accounts/profile.html", {"profile": profile})
+
 
 @login_required
 def edit_profile(request):
     profile = get_object_or_404(UserProfile, user=request.user)
 
-    if request.method == 'POST':
+    if request.method == "POST":
         user_form = UserForm(request.POST, instance=request.user)
         profile_form = ProfileForm(request.POST, instance=profile)
         if user_form.is_valid() and profile_form.is_valid():
             user_form.save()
             profile_form.save()
-            return redirect('profile', username=request.user.username)
+            return redirect("profile", username=request.user.username)
     else:
         user_form = UserForm(instance=request.user)
         profile_form = ProfileForm(instance=profile)
 
-    return render(request, 'accounts/edit_profile.html', {
-        'user_form': user_form,
-        'profile_form': profile_form,
-        'profile': profile,
-    })
+    return render(
+        request,
+        "accounts/edit_profile.html",
+        {
+            "user_form": user_form,
+            "profile_form": profile_form,
+            "profile": profile,
+        },
+    )
