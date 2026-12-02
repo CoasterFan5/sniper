@@ -1,5 +1,6 @@
 from django.urls import path
-from .views import profileview, edit_profile
+
+from .views import edit_profile, profileview
 
 urlpatterns = [
     path("<str:username>/", profileview, name="profile"),
