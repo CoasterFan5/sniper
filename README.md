@@ -13,3 +13,8 @@ pip3 install -r requirements.txt
 ```
 python3 ./Sniper_app/manager.py runserver
 ```
+
+## Create a super user 
+```
+python3 ./Sniper_app/manager.py createsuperuser
+```
