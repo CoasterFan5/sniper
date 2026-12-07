@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Find Friends{% endblock %}
+
+{% block content %}
+  <h1>Find Friends</h1>
+
+  <p><a href="{% url 'home' %}">Return to home</a></p>
+
+  {% if messages %}
+    <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <form method="get" action="{% url 'friends:search' %}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by name">
+    <button type="submit">Search</button>
+  </form>
+
+  {% if query %}
+    <ul>
+      {% for profile in results %}
+        <li>
+          {{ profile.display_name }}
+          <form method="post" action="{% url 'friends:send_request' profile.id %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Add Friend</button>
+          </form>
+        </li>
+      {% empty %}
+        <li>No results for "{{ query }}".</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}
