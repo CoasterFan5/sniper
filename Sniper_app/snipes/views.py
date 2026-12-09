@@ -17,3 +17,11 @@ def feed(request):
         template_name="snipes/feed.html",
         context={"snipes_list": snipes_list},
     )
+
+
+@login_required
+def createSnipe(request):
+    return render(
+        request=request,
+        template_name="snipes/create.html",
+    )

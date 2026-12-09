@@ -1,0 +1,7 @@
+<p>Create snipe</p>
+<form method="POST" target="/snipes/take">
+    {% csrf_token %}
+    <input type="file" name="image" accept="image/*">
+    <input name="image" accept="image/*">
+    <button type="submit">Submit</button>
+</form>
