@@ -1,8 +1,10 @@
 # Create your views here.
 
+
+import requests
 from accounts.models import UserProfile
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 
 from .models import Snipe
@@ -21,6 +23,17 @@ def feed(request):
 
 @login_required
 def createSnipe(request):
+    if request.method == "POST":
+        # Upload the image
+        payload = {"username": "alex", "description": "Profile picture"}
+        files = {"file": ("image.jpg", request.FILES["image"], "image/jpeg")}
+        response = requests.post(
+            "https://m.coasterfan5.com",
+            data=payload,
+            files=files,
+            headers={"Authorization": settings.MEDIA_API_KEY},
+        )
+        # get the uploaded file
     return render(
         request=request,
         template_name="snipes/create.html",
