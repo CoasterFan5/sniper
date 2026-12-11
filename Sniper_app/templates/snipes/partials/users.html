@@ -1,0 +1,7 @@
+<ul>
+  {% for item in items %}
+    <li>{{ item.user.username }}</li>
+  {% empty %}
+    <li>No results found.</li>
+  {% endfor %}
+</ul>

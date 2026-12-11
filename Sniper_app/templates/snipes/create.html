@@ -1,7 +1,20 @@
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+
 <p>Create snipe</p>
 <form method="POST" enctype="multipart/form-data" target="/snipes/take">
     {% csrf_token %}
-    <input type="file" name="image" accept="image/*">
-    <input name="image" accept="image/*">
+    <input type="file" name="image" accept="image/*" capture="environment">
+
     <button type="submit">Submit</button>
 </form>
+
+<input type="search"
+           name="u"
+           placeholder="Search items..."
+           hx-get="searchUsers"
+           hx-trigger="input changed delay:300ms, search"
+           hx-target="#search-results">
+
+<div id="search-results">
+    {% include "snipes/partials/users.html" %}
+</div>

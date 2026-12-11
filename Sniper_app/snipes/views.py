@@ -38,3 +38,14 @@ def createSnipe(request):
         request=request,
         template_name="snipes/create.html",
     )
+
+
+@login_required
+def search_users(request):
+    query = request.GET.get("u", "").strip()
+    if query:
+        items = UserProfile.objects.filter(user__username__icontains=query)
+    else:
+        items = UserProfile.objects.all()  # Or Item.objects.none()
+
+    return render(request, "snipes/partials/users.html", {"items": items})
