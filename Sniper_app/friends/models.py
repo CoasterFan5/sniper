@@ -8,10 +8,12 @@ class Friendship(models.Model):
     PENDING = "pending"
     ACCEPTED = "accepted"
     DECLINED = "declined"
+    BLOCKED = "blocked"
     STATUS_CHOICES = [
         (PENDING, "Pending"),
         (ACCEPTED, "Accepted"),
         (DECLINED, "Declined"),
+        (BLOCKED, "Blocked"),
     ]
 
     from_user = models.ForeignKey(UserProfile, on_delete=models.CASCADE, related_name="sent_requests")

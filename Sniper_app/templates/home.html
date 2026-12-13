@@ -7,6 +7,7 @@
 <p>Hi {{ user.username }}!</p>
 <p><a href="{% url 'profile' user.username %}">My profile</a></p>
 <p><a href="{% url 'friends:search' %}">Friends</a></p>
+<p><a href="{% url 'take' %}">Take a Snipe</a></p>
 <form action="{% url 'logout' %}" method="post">
   {% csrf_token %}
   <button type="submit">Log Out</button>
