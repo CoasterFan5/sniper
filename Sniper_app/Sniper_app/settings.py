@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "accounts",
     "snipes",
+    "friends",
 ]
 
 MIDDLEWARE = [
