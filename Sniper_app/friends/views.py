@@ -20,7 +20,7 @@ def search_profiles(request):
             .select_related("user")[:20]
         )
     return render(
-        request, "accounts/FriendSearch.html", {"query": query, "results": results}
+        request, "friends/FriendSearch.html", {"query": query, "results": results}
     )
 
 @login_required
