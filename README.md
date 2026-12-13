@@ -11,6 +11,8 @@ pip3 install -r requirements.txt
 ## Run the thing
 (from root)
 ```
+python3 ./Sniper_app/manager.py makemigrations
+python3 ./Sniper_app/manager.py migrate
 python3 ./Sniper_app/manager.py runserver
 ```
 
