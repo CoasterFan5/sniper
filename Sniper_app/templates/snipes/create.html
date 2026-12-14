@@ -1,14 +1,46 @@
-<script src="https://unpkg.com/htmx.org@1.9.12"></script>
 {% load static %}
 <head>
     <link rel="stylesheet" href="{% static 'css.css' %}">
 </head>
 
+<style>
+    .wrap {
+        width: 100vh;
+        height: 100%;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 0px;
+        top: 0px;
+    }
+</style>
+
+<!-- You can style this element to style the page. -->
+<button class="wrap" id="snipeButton">
+    Click anywhere to snipe!
+</button>
 
 <p>Create snipe</p>
-<form method="POST" enctype="multipart/form-data" target="/snipes/take">
+<form method="POST" id="fileForm" enctype="multipart/form-data" action="/snipes/take/">
     {% csrf_token %}
-    <input type="file" name="image" accept="image/*" capture="environment">
+    <input id="fileInput" type="file" name="image" accept="image/*" capture="environment">
 
     <button type="submit">Submit</button>
 </form>
+
+<script>
+    snipeButton = document.getElementById("snipeButton")
+    fileInputElement =  document.getElementById("fileInput")
+    fileForm = document.getElementById("fileForm")
+    snipeButton.addEventListener("click", () => {
+     fileInputElement.click();
+    });
+
+    fileInputElement.addEventListener("change", () => {
+       if (fileInput.files.length > 0) {
+          fileForm.submit()
+       }
+    })
+</script>
