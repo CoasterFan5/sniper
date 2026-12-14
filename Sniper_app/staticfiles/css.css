@@ -13,8 +13,17 @@ body{
 .site-logo{
     width:clamp(160px,20vw,240px);
     height:auto;
-    align-items:right
-
+    margin-right:20px
+}
+.navbutton{
+    margin-left: 15px;
+    margin-bottom: 15px;
+    color:beige;
+    padding:10px 10px 10px 10px;
+    border-style:solid;
+    border-color:beige;
+    border-radius:10px;
+    font-family: 'Eurostile', Helvetica;
 }
 div{
     background-image: linear-gradient(to bottom, beige, beige);

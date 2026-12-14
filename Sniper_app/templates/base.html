@@ -10,13 +10,12 @@
 
 <body>
     <div>
-      <header>
          <nav>
-            <a href="{% url 'home' %}">
-                      <img class="site-logo" src="{% static 'sniperlogo.svg' %}" alt="Sniper Logo">
-            </a>
+            <a href="{% url 'home' %}"><img class="site-logo" src="{% static 'sniperlogo.svg' %}" alt="Sniper Logo"></a>
+            <a href="{% url 'profile' user.username %}" class="navbutton">My profile</a>
+            <a href="{% url 'friends:list' %}"class="navbutton">Friends</a>
+            <a href="{% url 'take' %}"class="navbutton">Take a Snipe</a>
         </nav>
-      </header>
 
       <main>
         {% block content %}

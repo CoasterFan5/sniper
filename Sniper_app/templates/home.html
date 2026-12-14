@@ -5,12 +5,8 @@
 {% block content %}
 {% if user.is_authenticated %}
 
-<p>Hi {{ user.username }}!</p>
-<p>
-    <a href="{% url 'profile' user.username %}" class="regbutton">My profile</a>
-    <a href="{% url 'friends:list' %}"class="regbutton">Friends</a>
-    <a href="{% url 'take' %}"class="regbutton">Take a Snipe</a>
-</p>
+<h1>Hi {{ user.username }}!</h1>
+
 <form action="{% url 'logout' %}" method="post">
     {% csrf_token %}
     <button type="submit" class="returnbutton" >Log Out</button>
