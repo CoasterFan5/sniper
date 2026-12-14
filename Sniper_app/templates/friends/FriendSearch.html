@@ -21,7 +21,7 @@
     <ul>
       {% for profile in results %}
         <li>
-          {{profile.user}}
+          {{ profile.user }}
           <form method="post" action="{% url 'friends:send_request' profile.id %}" style="display:inline">
             {% csrf_token %}
             <button type="submit">Add Friend</button>
