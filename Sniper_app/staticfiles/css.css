@@ -1,7 +1,14 @@
 body{
-    color:tomato
+    color:tomato;
+    background-image: linear-gradient(to right,white, beige)
+}
+p{
+    font-family:Gill Sans, Arial
 }
 h1{
-    background-color: tomato;
+    background-image: linear-gradient(to right, tomato, firebrick);
     color: beige;
+    border-radius:10px;
+    padding: 15px 25px 15px 25px;
+    font-family:"Comic Sans MS", Arial
 }
