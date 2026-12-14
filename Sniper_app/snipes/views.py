@@ -1,6 +1,5 @@
 # Create your views here.
 
-
 import requests
 from accounts.models import UserProfile
 from django.conf import settings

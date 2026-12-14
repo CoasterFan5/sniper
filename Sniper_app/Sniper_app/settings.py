@@ -140,3 +140,4 @@ STATICFILES_DIRS =[
     BASE_DIR / "staticfiles"
 ]
 #hi
+# omg hey

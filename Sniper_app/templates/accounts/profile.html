@@ -3,7 +3,7 @@
 {% block title %}{{ profile.user.username }}{% endblock %}
 
 {% block content %}
-<h2>{{ profile.user.username }}</h2>
+<h1>{{ profile.user.username }}</h1>
 
 {% if profile.bio %}
   <p>{{ profile.bio }}</p>
@@ -16,7 +16,6 @@
 <p><a href="{% url 'home' %}">Return to home</a></p>
 
 {% if user == profile.user %}
-  <p>This is your profile.</p>
-  <p><a href="{% url 'edit_profile' %}">Edit Profile</a></p>
+  <p>This is your profile. <a href="{% url 'edit_profile' %}">Edit Profile</a></p>
 {% endif %}
 {% endblock %}

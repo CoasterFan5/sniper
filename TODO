@@ -1,6 +1,6 @@
-[] add view for managing incoming friend requests
-[] add view for seeing list of all friends currently added
+[x] add view for managing incoming friend requests
+[x] add view for seeing list of all friends currently added
 [] taking snipes, displaying snipes
-[] add button to home to take a snipe
-[] Make the app look nice (add css)
-[] make the presentation
+[x] add button to home to take a snipe
+[-] Make the app look nice (add css)
+[-] make the presentation
