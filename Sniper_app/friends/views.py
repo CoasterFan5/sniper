@@ -34,7 +34,7 @@ def friend_requests(request):
     ).select_related("to_user__user")
     return render(
         request,
-        "accounts/friend_requests.html",
+        "friends/friend_requests.html",
         {"received": received, "sent": sent},
     )
         
