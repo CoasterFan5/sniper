@@ -2,6 +2,10 @@ body{
     color:tomato;
     background-color: beige
 }
+.site-logo{
+    width:clamp(160px,20vw,240px);
+    height:auto
+}
 p{
     font-family: Gill Sans, Helvetica, Arial
 }
@@ -29,7 +33,7 @@ h1{
     margin:50px 0px 50px 0px;
     background-color:tomato;
     color:beige;
-    padding:15px 15px 15px 15px;
+    padding:10px 10px 10px 10px;
     border-style:solid;
     border-color:orange;
     border-radius:10px;
