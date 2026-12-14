@@ -17,7 +17,8 @@
 
     border-radius: 0.25rem;
     overflow: hidden;
-    background-image: var(--red-gradient)
+    background-image: linear-gradient(to right, tomato, firebrick);
+
 }
 
 .details {
