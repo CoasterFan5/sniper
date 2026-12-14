@@ -1,0 +1,19 @@
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+{% load static %}
+
+
+<p>Tag your friend:</p>
+<input type="search"
+           name="u"
+           placeholder="Search items..."
+           hx-get="searchUsers"
+           hx-trigger="input changed delay:300ms, search"
+           hx-target="#search-results">
+
+<div id="search-results">
+    {% include "snipes/partials/users.html" %}
+</div>
+
+<head>
+    <link rel="stylesheet" href="{% static 'css.css' %}">
+</head>

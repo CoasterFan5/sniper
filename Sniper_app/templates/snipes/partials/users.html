@@ -5,7 +5,13 @@
 
 <ul>
   {% for item in items %}
-    <li>{{ item.user.username }}</li>
+    <form method="post" target="./">
+         {% csrf_token %}
+        <input hidden name="userId" value={{item.user.pk}} />
+        <button class="userProfile">
+            {{ item.user.username }}
+        </button>
+    </form>
   {% empty %}
     <li>No results found.</li>
   {% endfor %}
