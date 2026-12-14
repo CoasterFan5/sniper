@@ -4,6 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
+from django.db import transaction
 
 from .forms import ProfileForm, UserForm
 from .models import UserProfile
@@ -53,3 +54,14 @@ def edit_profile(request):
             "profile": profile,
         },
     )
+
+@transaction.atomic
+def accept(self):
+    self.status = self.ACCEPTED
+    self.save()
+    self.from_user.friends_list.add_friend(self.to_user)
+    self.to_user.friends_list.add_friend(self.from_user)
+
+def decline(self):
+    self.status = self.DECLINED
+    self.save()

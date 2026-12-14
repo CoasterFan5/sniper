@@ -44,8 +44,8 @@ def createSnipe(request):
 def search_users(request):
     query = request.GET.get("u", "").strip()
     if query:
-        items = UserProfile.objects.filter(user__username__icontains=query)
+        items = UserProfile.objects.filter(user__username__icontains=query)[:20]
     else:
-        items = UserProfile.objects.all()  # Or Item.objects.none()
+        items = UserProfile.objects.all()[:20]
 
     return render(request, "snipes/partials/users.html", {"items": items})

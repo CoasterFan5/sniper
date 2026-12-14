@@ -5,8 +5,6 @@
 {% block content %}
   <h1>Find Friends</h1>
 
-  <p><a href="{% url 'home' %}">Return to home</a></p>
-
   {% if messages %}
     <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
   {% endif %}
@@ -31,4 +29,6 @@
       {% endfor %}
     </ul>
   {% endif %}
+  <p><a href="{% url 'friends:list' %}">Return to friends</a></p>
+  <p><a href="{% url 'home' %}">Return to home</a></p>
 {% endblock %}
