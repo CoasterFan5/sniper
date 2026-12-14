@@ -1,13 +1,13 @@
 {% load static %}
 <head>
-    {% block title %}Login{% endblock %}
     <meta charset="utf-8">
     <link rel="stylesheet" href="{% static 'css.css' %}">
 </head>
 
-<h2>Log In</h2>
+<h1>Log In</h1>
 <form method="post">
   {% csrf_token %}
   {{ form }}
+  <p>Don't have an account? <a href="/accounts/signup" class="returnbutton">Sign Up</a></p>
   <button type="submit">Log In</button>
 </form>
