@@ -3,18 +3,19 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-{% if user.is_authenticated %}
-<p>Hi {{ user.username }}!</p>
-<p><a href="{% url 'profile' user.username %}">My profile</a></p>
-<p><a href="{% url 'friends:list' %}">Friends</a></p>
-<p><a href="{% url 'take' %}">Take a Snipe</a></p>
-<form action="{% url 'logout' %}" method="post">
-  {% csrf_token %}
-  <button type="submit">Log Out</button>
-</form>
-{% else %}
-<p>You are not logged in</p>
-<a href="{% url 'login' %}">Log In</a>
-<a href="/accounts/signup">Sign Up</a>
-{% endif %}
+    {% if user.is_authenticated %}
+        <p>Hi {{ user.username }}!</p>
+        <p><a href="{% url 'profile' user.username %}">My profile</a></p>
+        <p><a href="{% url 'friends:list' %}">Friends</a></p>
+        <p><a href="{% url 'take' %}">Take a Snipe</a></p>
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit">Log Out</button>
+        </form>
+        {% include "snipes/feed.html" %}
+    {% else %}
+    <p>You are not logged in</p>
+    <a href="{% url 'login' %}">Log In</a>
+    <a href="/accounts/signup">Sign Up</a>
+    {% endif %}
 {% endblock %}
