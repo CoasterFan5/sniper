@@ -5,48 +5,22 @@
     font-style: normal;
     font-display: swap;
 }
+a{
+    color:beige
+}
 body{
     color:tomato;
     background-color: beige;
     font-family: "Eurostile", Helvetica, Arial
 }
-.site-logo{
-    width:clamp(160px,20vw,240px);
-    height:auto;
-    margin-right:20px
-}
-
-.navbutton{
-    margin-left: 15px;
-    color:beige;
-    padding:10px 10px 10px 10px;
-    border-style:solid;
-    border-color:beige;
-    border-radius:10px;
-    font-family: 'Eurostile', Helvetica;
-    font-size:32px;
-}
 div{
-    background-image: linear-gradient(to bottom, beige, beige);
+    background-color: none;
     border-style:solid;
     border-color:orange;
     border-radius:15px;
     padding: 5px 5px 5px 5px
 }
-.div2{
-    background-image: none;
-    border-style:solid;
-    border-radius: 10px;
-    width: 15%;
-    align:right
-}
-.divsolid{
-    background-color:orange;
-    padding: 15px;
-    color:black;
-    border-style:none;
-    border-radius: 10px;
-}
+
 nav{
     position:sticky;
     top:0;
@@ -61,6 +35,39 @@ nav{
     border-color:orange
 }
 
+
+
+.div2{
+    background-image: none;
+    border-style:solid;
+    border-radius: 10px;
+    width: 15%;
+    align:right
+}
+.divsolid{
+    background-color:orange;
+    padding: 15px;
+    color:black;
+    border-style:none;
+    border-radius: 10px;
+}
+
+.site-logo{
+    width:clamp(160px,20vw,240px);
+    height:auto;
+    margin-right:20px
+}
+
+.navbutton{
+    margin-left: 15px;
+    color:beige;
+    padding:10px 10px 10px 10px;
+    border-style:solid;
+    border-color:beige;
+    border-radius:10px;
+    font-family: 'Eurostile', Helvetica;
+    font-size:24px;
+}
 .regbutton{
     background-color:black;
     border-style:none;
@@ -89,4 +96,44 @@ nav{
     border-color:beige;
     border-radius:10px;
     font-family: 'Eurostile', Helvetica
+}
+
+
+
+.snipeList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    overflow: hidden;
+    max-width: 500px;
+    gap: 1rem;
+
+    background-color:orange;
+}
+
+.snipe {
+    img {
+        max-width: 100%;
+    }
+    margin: 10px 10px 10px 10px;
+    border-style:none;
+    overflow: hidden;
+    background-image: linear-gradient(to right, tomato, firebrick);
+}
+
+.details {
+    padding: 0.5rem;
+    color: beige;
+    background-color:black
+}
+
+.submit{
+    color:beige;
+    background-color:tomato;
+    border-style:none;
+    font-family: "Eurostile", Helvetica;
+    font-size:24px
 }

@@ -4,16 +4,16 @@
 
 {% block content %}
 <p></p>
-<div>
-<h1>{{ profile.user.username }}</h1>
+<div class="divsolid">
+    <h1>{{ profile.user.username }}</h1>
 
-{% if profile.bio %}
-  <p>{{ profile.bio }}</p>
-{% else %}
-  <p><em>No bio yet.</em></p>
-{% endif %}
+    {% if profile.bio %}
+      <p>{{ profile.bio }}</p>
+    {% else %}
+      <p><em>No bio yet.</em></p>
+    {% endif %}
 
-<p>Joined {{ profile.user.date_joined|date:"F Y" }}</p>
+    <p>Joined {{ profile.user.date_joined|date:"F Y" }}</p>
 </div>
 
 {% if user == profile.user %}

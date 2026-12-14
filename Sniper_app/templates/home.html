@@ -3,7 +3,6 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-
     {% if user.is_authenticated %}
         <h1>Hi {{ user.username }}!</h1>
         {% include "snipes/feed.html" %}
