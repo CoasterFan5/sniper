@@ -61,6 +61,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "Sniper_app.urls"
+CSRF_TRUSTED_ORIGINS = ["http://*", "https://*.coasterfan5.com"]
 
 TEMPLATES = [
     {
@@ -136,8 +137,6 @@ LOGIN_REDIRECT_URL = "home"
 
 LOGOUT_REDIRECT_URL = "home"
 
-STATICFILES_DIRS =[
-    BASE_DIR / "staticfiles"
-]
-#hi
+STATICFILES_DIRS = [BASE_DIR / "staticfiles"]
+# hi
 # omg hey
