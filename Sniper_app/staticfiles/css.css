@@ -12,19 +12,23 @@ body{
 }
 .site-logo{
     width:clamp(160px,20vw,240px);
-    height:auto
+    height:auto;
+    align-items:right
+
 }
 div{
+    background-image: linear-gradient(to bottom, beige, beige);
     border-style:solid;
-    border-color:tomato;
-    padding: 15px 25px 15px 25px;
-    border-radius:20px
+    border-color:orange;
+    border-radius:15px;
+    padding: 5px 5px 5px 5px
 }
 .div2{
-
-    color:white;
-    background-color:orange;
-    border-style:none;
+    background-image: none;
+    border-style:solid;
+    border-radius: 10px;
+    width: 15%;
+    align:right
 }
 nav{
 
@@ -44,10 +48,10 @@ nav{
     border-style:solid;
     border-color:beige;
     padding:10px 10px 10px 10px;
-    border-radius:5px
+    border-radius:10px
 }
 .returnbutton{
-    margin:50px 0px 50px 0px;
+    margin-top: 50px;
     background-color:tomato;
     color:beige;
     padding:10px 10px 10px 10px;

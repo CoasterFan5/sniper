@@ -4,14 +4,11 @@
 
 {% block content %}
   <h1>Friends</h1>
+<a href="{% url 'friends:friend_requests' %}" class="regbutton"> Friend Requests</a>
+<a href="{% url 'friends:search' %}" class="regbutton"> Search Friends</a>
+<p></p>
 
-  <form method="get" action="{% url 'friends:friend_requests' %}">
-    <button type="submit" class="regbutton">Friend Requests</button>
-  </form>
-  <form method="get" action="{% url 'friends:search' %}">
-    <button type="submit" class="regbutton">Search Friends</button>
-  </form>
-
+<div class="div2">
 <h2>Friend List</h2>
 
   {% if messages %}
@@ -35,6 +32,6 @@
       <li>Friendless Bum</li>
     {% endfor %}
   </ul>
+</div>
 
-  <p><a href="{% url 'home' %}" class="returnbutton">Return to home</a></p>
 {% endblock %}
