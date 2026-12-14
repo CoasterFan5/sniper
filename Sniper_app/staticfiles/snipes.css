@@ -1,0 +1,26 @@
+.snipeList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    overflow: hidden;
+    max-width: 500px;
+    gap: 1rem;
+}
+
+.snipe {
+    img {
+        max-width: 100%;
+    }
+
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background-image: var(--red-gradient)
+}
+
+.details {
+    padding: 0.5rem;
+    color: white;
+}
