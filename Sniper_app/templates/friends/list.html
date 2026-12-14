@@ -6,32 +6,33 @@
   <h1>Friends</h1>
 <a href="{% url 'friends:friend_requests' %}" class="returnbutton"> Friend Requests</a>
 <a href="{% url 'friends:search' %}" class="returnbutton"> Search Friends</a>
+
 <p></p>
 
-<div class="div2">
-<h2>Friend List</h2>
+<div class="divsolid">
+    <h2>Friends List</h2>
 
-  {% if messages %}
-    <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
-  {% endif %}
+      {% if messages %}
+        <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+      {% endif %}
 
-  <ul>
-    {% for friendship in friendships %}
-      <li>
-        {% if friendship.from_user == profile %}
-          {{ friendship.to_user.user.username }}
-        {% else %}
-          {{ friendship.from_user.user.username }}
-        {% endif %}
-        <form method="post" action="{% url 'friends:remove_friend' friendship.id %}" style="display:inline">
-          {% csrf_token %}
-          <button type="submit">Remove friend</button>
-        </form>
-      </li>
-    {% empty %}
-      <li>Friendless Bum</li>
-    {% endfor %}
-  </ul>
+      <ul>
+        {% for friendship in friendships %}
+          <li>
+            {% if friendship.from_user == profile %}
+              {{ friendship.to_user.user.username }}
+            {% else %}
+              {{ friendship.from_user.user.username }}
+            {% endif %}
+            <form method="post" action="{% url 'friends:remove_friend' friendship.id %}" style="display:inline">
+              {% csrf_token %}
+              <button type="submit">Remove friend</button>
+            </form>
+          </li>
+        {% empty %}
+          <li>Friendless Bum</li>
+        {% endfor %}
+      </ul>
 </div>
 
 {% endblock %}

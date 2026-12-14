@@ -45,7 +45,7 @@ nav{
     align:right
 }
 .divsolid{
-    background-color:orange;
+    background-color:white;
     padding: 15px;
     color:black;
     border-style:none;
@@ -110,8 +110,8 @@ nav{
     overflow: hidden;
     max-width: 500px;
     gap: 1rem;
-
-    background-color:orange;
+    border-style:none;
+    background-color:black;
 }
 
 .snipe {

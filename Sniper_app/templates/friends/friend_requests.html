@@ -8,23 +8,25 @@
   {% if messages %}
     <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
   {% endif %}
-
-  <h2>Received</h2>
-  <ul>
-    {% for fr in received %}
-      <li>
-        {{ fr.from_user.user.username }}
-        <form method="post" action="{% url 'friends:respond_to_request' fr.id %}" style="display:inline">
-          {% csrf_token %}
-          <button type="submit" name="action" value="accept">Accept</button>
-          <button type="submit" name="action" value="decline">Decline</button>
-        </form>
-      </li>
-    {% empty %}
-      <li>No pending requests.</li>
-    {% endfor %}
-  </ul>
-
+<div class="divsolid">
+      <h2>Received</h2>
+      <ul>
+        {% for fr in received %}
+          <li>
+            {{ fr.from_user.user.username }}
+            <form method="post" action="{% url 'friends:respond_to_request' fr.id %}" style="display:inline">
+              {% csrf_token %}
+              <button type="submit" name="action" value="accept" class="returnbutton">Accept</button>
+              <button type="submit" name="action" value="decline" class="regbutton">Decline</button>
+            </form>
+          </li>
+        {% empty %}
+          <li>No pending requests.</li>
+        {% endfor %}
+      </ul>
+</div>
+<p></p>
+<div class="divsolid">
   <h2>Sent</h2>
   <ul>
     {% for fr in sent %}
@@ -39,5 +41,5 @@
       <li>No sent requests.</li>
     {% endfor %}
   </ul>
-
+</div>
 {% endblock %}

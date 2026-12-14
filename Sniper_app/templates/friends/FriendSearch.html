@@ -11,7 +11,7 @@
 <div class="div2">
   <form method="get" action="{% url 'friends:search' %}">
     <input type="text" name="q" value="{{ query }}" placeholder="Search by name" class="regbutton">
-    <button type="submit" class="">Search</button>
+    <button type="submit" class="returnbutton">Search</button>
   </form>
 </div>
   {% if query %}
@@ -21,7 +21,7 @@
           {{ profile.user }}
           <form method="post" action="{% url 'friends:send_request' profile.id %}" style="display:inline">
             {% csrf_token %}
-            <button type="submit">Add Friend</button>
+            <button type="submit" class="regbutton">Add Friend</button>
           </form>
         </li>
       {% empty %}
