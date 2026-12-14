@@ -90,6 +90,20 @@ class FriendRequestsPageTests(TestCase):
             200,
         )
 
+    def test_friend_search_shows_at_most_20_profiles(self):
+        for index in range(25):
+            user = User.objects.create_user(
+                username=f"search-limit-{index:02d}", password="password"
+            )
+            UserProfile.objects.create(user=user)
+
+        response = self.client.get(
+            reverse("friends:search"), {"q": "search-limit"}
+        )
+
+        self.assertEqual(len(response.context["results"]), 20)
+        self.assertEqual(response.content.decode().count(">Add Friend</button>"), 20)
+
     def test_pending_request_actions_render_with_namespaced_urls(self):
         received = Friendship.objects.create(
             from_user=self.sender_profile,
