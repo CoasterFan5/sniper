@@ -6,10 +6,10 @@
   <h1>Friends</h1>
 
   <form method="get" action="{% url 'friends:friend_requests' %}">
-    <button type="submit">Friend Requests</button>
+    <button type="submit" class="regbutton">Friend Requests</button>
   </form>
   <form method="get" action="{% url 'friends:search' %}">
-    <button type="submit">Search Friends</button>
+    <button type="submit" class="regbutton">Search Friends</button>
   </form>
 
 <h2>Friend List</h2>
@@ -36,5 +36,5 @@
     {% endfor %}
   </ul>
 
-  <p><a href="{% url 'home' %}">Return to home</a></p>
+  <p><a href="{% url 'home' %}" class="returnbutton">Return to home</a></p>
 {% endblock %}
