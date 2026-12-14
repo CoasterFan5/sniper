@@ -26,7 +26,7 @@
             {% endif %}
             <form method="post" action="{% url 'friends:remove_friend' friendship.id %}" style="display:inline">
               {% csrf_token %}
-              <button type="submit">Remove friend</button>
+              <button type="submit" class="regbutton">Remove friend</button>
             </form>
           </li>
         {% empty %}

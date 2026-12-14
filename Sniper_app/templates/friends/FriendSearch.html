@@ -8,7 +8,7 @@
   {% if messages %}
     <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
   {% endif %}
-<div class="div2">
+<div class="divsolid">
   <form method="get" action="{% url 'friends:search' %}">
     <input type="text" name="q" value="{{ query }}" placeholder="Search by name" class="regbutton">
     <button type="submit" class="returnbutton">Search</button>
