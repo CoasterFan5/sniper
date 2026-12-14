@@ -13,8 +13,4 @@
         <a href="/accounts/signup">Sign Up</a>
     {% endif %}
 
-    <form action="{% url 'logout' %}" method="post">
-        {% csrf_token %}
-        <button type="submit" class="returnbutton">Log Out</button>
-    </form>
 {% endblock %}
