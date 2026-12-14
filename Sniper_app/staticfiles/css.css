@@ -2,6 +2,10 @@ body{
     color:tomato;
     background-color: beige
 }
+.site-logo{
+    width:clamp(160px,20vw,240px);
+    height:auto
+}
 p{
     font-family: Gill Sans, Helvetica, Arial
 }
