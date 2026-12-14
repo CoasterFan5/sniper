@@ -4,6 +4,7 @@
     <link rel="stylesheet" href="{% static 'css.css' %}">
 </head>
 
+
 <p>Create snipe</p>
 <form method="POST" enctype="multipart/form-data" target="/snipes/take">
     {% csrf_token %}
@@ -11,14 +12,3 @@
 
     <button type="submit">Submit</button>
 </form>
-
-<input type="search"
-           name="u"
-           placeholder="Search items..."
-           hx-get="searchUsers"
-           hx-trigger="input changed delay:300ms, search"
-           hx-target="#search-results">
-
-<div id="search-results">
-    {% include "snipes/partials/users.html" %}
-</div>
