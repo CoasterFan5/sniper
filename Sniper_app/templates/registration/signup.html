@@ -5,10 +5,10 @@
 </head>
 
 <h1>Sign up</h1>
-<form method="post">
+<form method="post" class="divsolid">
   {% csrf_token %}
   {{ form }}
   <p>
-  <p>Already have an account? <a href="/accounts/login" class="returnbutton">Log In</a></p>
-  <button type="submit" class="returnbutton">Sign Up</button>
+  <button type="submit" class="returnbutton2">Sign Up</button>
+  <p>Already have an account? <a href="/accounts/login" class="returnbutton2">Log In</a></p>
 </form>

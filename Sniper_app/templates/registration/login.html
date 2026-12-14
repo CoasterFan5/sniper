@@ -5,9 +5,9 @@
 </head>
 
 <h1>Log In</h1>
-<form method="post">
+<form method="post" class="divsolid">
   {% csrf_token %}
   {{ form }}
-  <p>Don't have an account? <a href="/accounts/signup" class="returnbutton">Sign Up</a></p>
-  <button type="submit" class="returnbutton">Log In</button>
+  <button type="submit" class="returnbutton2">Log In</button>
+  <p>Don't have an account? <a href="/accounts/signup" class="returnbutton2">Sign Up</a></p>
 </form>

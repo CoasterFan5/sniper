@@ -4,13 +4,13 @@
 
 {% block content %}
   <h2>Edit Profile</h2>
-  <form method="post">
+  <form method="post" class="divsolid">
     {% csrf_token %}
     {{ user_form.as_p }}
     {{ profile_form.as_p }}
     <button type="submit" class="returnbutton">Save Changes</button>
   </form>
-  <p class="divsolid">
+  <p class="returnbutton">
       <a href="{% url 'profile' profile.user.username %}"class="regbutton">Exit without saving</a>
       <a href="{% url 'password_change' %}" class="regbutton">Change my Password</a>
   </p>

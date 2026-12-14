@@ -41,8 +41,9 @@ div{
     align:right
 }
 .divsolid{
-    display:flex;
     background-color:orange;
+    padding: 15px;
+    color:black;
     border-style:none;
     border-radius: 10px;
 }
@@ -76,6 +77,16 @@ nav{
     padding:10px 10px 10px 10px;
     border-style:solid;
     border-color:orange;
+    border-radius:10px;
+    font-family: 'Eurostile', Helvetica
+}
+.returnbutton2{
+    margin-top: 25px;
+    background-color:tomato;
+    color:beige;
+    padding:10px 10px 10px 10px;
+    border-style:solid;
+    border-color:beige;
     border-radius:10px;
     font-family: 'Eurostile', Helvetica
 }
