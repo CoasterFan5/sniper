@@ -17,7 +17,8 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
-from django.views.generic.base import TemplateView
+
+from .views import home_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -26,5 +27,5 @@ urlpatterns = [
     path("u/", include("accounts.profile_urls")),
     path("friends/", include("friends.urls")),
     path("snipes/", include("snipes.urls")),
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("", home_view, name="home"),
 ]

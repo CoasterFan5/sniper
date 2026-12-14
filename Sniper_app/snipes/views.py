@@ -1,7 +1,3 @@
-# Create your views here.
-
-from http.client import responses
-
 import requests
 from accounts.models import UserProfile
 from django.conf import settings
@@ -9,17 +5,6 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .models import Snipe
-
-
-@login_required
-def feed(request):
-    profile = get_object_or_404(UserProfile, user=request.user)
-    snipes_list = Snipe.objects.order_by("-created").filter(recipient=profile)
-    return render(
-        request=request,
-        template_name="snipes/feed.html",
-        context={"snipes_list": snipes_list},
-    )
 
 
 @login_required
