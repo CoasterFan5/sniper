@@ -6,8 +6,15 @@ body{
     width:clamp(160px,20vw,240px);
     height:auto
 }
+@font-face {
+    font-family: 'Eurostile';
+    src: url('fonts/Eurostile.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 p{
-    font-family: Gill Sans, Helvetica, Arial
+    font-family: "Eurostile", Gill Sans, Helvetica, Arial
 }
 h1{
     background-image: linear-gradient(to right, tomato, firebrick);
