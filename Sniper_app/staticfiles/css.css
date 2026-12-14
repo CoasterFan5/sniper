@@ -6,10 +6,17 @@ body{
     width:clamp(160px,20vw,240px);
     height:auto
 }
-p{
-    font-family: Gill Sans, Helvetica, Arial
+@font-face {
+    src: url('fonts/Eurostile.woff2') format('woff2');
+    font-family: 'Eurostile';
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
-h1{
+p{
+    font-family: "Eurostile", Helvetica, Arial
+}
+nav{
     background-image: linear-gradient(to right, tomato, firebrick);
     color: beige;
     border-radius:10px;
@@ -37,5 +44,5 @@ h1{
     border-style:solid;
     border-color:orange;
     border-radius:10px;
-    font-family: Comic Sans MS, Helvetica, Arial
+    font-family: 'Eurostile', Helvetica
 }
