@@ -13,7 +13,6 @@
 
 <p>Joined {{ profile.user.date_joined|date:"F Y" }}</p>
 
-<p><a href="{% url 'home' %}">Return to home</a></p>
 
 {% if user == profile.user %}
   <p>This is your profile. <a href="{% url 'edit_profile' %}">Edit Profile</a></p>
