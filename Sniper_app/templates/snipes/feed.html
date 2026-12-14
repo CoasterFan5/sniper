@@ -1,3 +1,6 @@
+{% extends "base.html" %}
+
+{% block content %}
 {% load static %}
 <head>
     <link rel="stylesheet" href="{% static 'css.css' %}">
@@ -15,3 +18,5 @@
 
     {% endfor %}
 </div>
+
+{% endblock %}
