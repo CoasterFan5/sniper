@@ -8,10 +8,11 @@
     {% csrf_token %}
     {{ user_form.as_p }}
     {{ profile_form.as_p }}
-    <button type="submit">Save Changes</button>
+    <button type="submit" class="returnbutton">Save Changes</button>
   </form>
-  <p><a href="{% url 'profile' profile.user.username %}">Exit without saving</a></p>
-
-  <p><a href="{% url 'password_change' %}">Change my Password</a></p>
+  <p class="divsolid">
+      <a href="{% url 'profile' profile.user.username %}"class="regbutton">Exit without saving</a>
+      <a href="{% url 'password_change' %}" class="regbutton">Change my Password</a>
+  </p>
 
 {% endblock %}

@@ -40,6 +40,12 @@ div{
     width: 15%;
     align:right
 }
+.divsolid{
+    display:flex;
+    background-color:orange;
+    border-style:none;
+    border-radius: 10px;
+}
 nav{
     position:sticky;
     top:0;
@@ -64,7 +70,7 @@ nav{
     border-radius:10px
 }
 .returnbutton{
-    margin-top: 50px;
+    margin-top: 25px;
     background-color:tomato;
     color:beige;
     padding:10px 10px 10px 10px;

@@ -17,6 +17,6 @@
 </div>
 
 {% if user == profile.user %}
-  <p>This is your profile. <a href="{% url 'edit_profile' %}">Edit Profile</a></p>
+  <p class="returnbutton">This is your profile. <a href="{% url 'edit_profile' %}" class="regbutton">Edit Profile</a></p>
 {% endif %}
 {% endblock %}
