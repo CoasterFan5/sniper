@@ -1,9 +1,17 @@
 {% load static %}
 <head>
     <link rel="stylesheet" href="{% static 'css.css' %}">
+    <link rel="stylesheet" href="{% static 'snipes.css' %}">
 </head>
 
-<p>I hate it here</p>
-{% for item in snipes_list %}
-    <img src="https://m.coasterfan5.com/items/{{item.image_url}}"/>
-{% endfor %}
+<div class="snipeList">
+    {% for item in snipes_list %}
+        <div class="snipe">
+            <img src="https://m.coasterfan5.com/items/{{item.image_url}}"/>
+            <div class="details">
+                <span>Taken By:</span><a href="/u/{{item.creator.user}}">@{{item.creator.user}}</a>
+            </div>
+        </div>
+
+    {% endfor %}
+</div>
