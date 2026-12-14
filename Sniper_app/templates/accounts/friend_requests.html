@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Friend Requests{% endblock %}
+
+{% block content %}
+  <h1>Friend Requests</h1>
+
+  {% if messages %}
+    <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Received</h2>
+  <ul>
+    {% for fr in received %}
+      <li>
+        {{ fr.from_user.user.username }}
+        <form method="post" action="{% url 'friends:respond_to_request' fr.id %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" name="action" value="accept">Accept</button>
+          <button type="submit" name="action" value="decline">Decline</button>
+        </form>
+      </li>
+    {% empty %}
+      <li>No pending requests.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Sent</h2>
+  <ul>
+    {% for fr in sent %}
+      <li>
+        {{ fr.to_user.user.username }} (pending)
+        <form method="post" action="{% url 'friends:cancel_request' fr.id %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit">Cancel</button>
+        </form>
+      </li>
+    {% empty %}
+      <li>No sent requests.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

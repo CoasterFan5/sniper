@@ -5,6 +5,7 @@
 {% block content %}
   <h1>Find Friends</h1>
 
+  <p><a href="{% url 'friends:friend_requests' %}">Friend Requests</a></p>
   <p><a href="{% url 'home' %}">Return to home</a></p>
 
   {% if messages %}
@@ -20,7 +21,7 @@
     <ul>
       {% for profile in results %}
         <li>
-          {{ profile.display_name }}
+          {{profile.user}}
           <form method="post" action="{% url 'friends:send_request' profile.id %}" style="display:inline">
             {% csrf_token %}
             <button type="submit">Add Friend</button>
