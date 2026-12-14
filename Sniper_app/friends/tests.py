@@ -16,6 +16,68 @@ class FriendRequestsPageTests(TestCase):
         self.recipient_profile = UserProfile.objects.create(user=self.recipient)
         self.client.force_login(self.user)
 
+    def test_home_friends_link_opens_friends_list(self):
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, f'href="{reverse("friends:list")}"')
+        self.assertEqual(self.client.get(reverse("friends:list")).status_code, 200)
+
+    def test_friends_list_shows_accepted_friends_and_action_links(self):
+        Friendship.objects.create(
+            from_user=self.user_profile,
+            to_user=self.sender_profile,
+            status=Friendship.ACCEPTED,
+        )
+        Friendship.objects.create(
+            from_user=self.recipient_profile,
+            to_user=self.user_profile,
+            status=Friendship.ACCEPTED,
+        )
+        Friendship.objects.create(
+            from_user=self.user_profile,
+            to_user=self.recipient_profile,
+        )
+
+        response = self.client.get(reverse("friends:list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "sender")
+        self.assertContains(response, "recipient")
+        self.assertContains(response, f'action="{reverse("friends:friend_requests")}"')
+        self.assertContains(response, f'action="{reverse("friends:search")}"')
+        self.assertContains(
+            response,
+            f'action="{reverse("friends:remove_friend", args=[Friendship.objects.get(from_user=self.user_profile, to_user=self.sender_profile).id])}"',
+        )
+
+    def test_removing_friend_deletes_friendship(self):
+        friendship = Friendship.objects.create(
+            from_user=self.sender_profile,
+            to_user=self.user_profile,
+            status=Friendship.ACCEPTED,
+        )
+
+        response = self.client.post(
+            reverse("friends:remove_friend", args=[friendship.id])
+        )
+
+        self.assertRedirects(response, reverse("friends:list"))
+        self.assertFalse(Friendship.objects.filter(id=friendship.id).exists())
+
+    def test_cannot_remove_another_users_friendship(self):
+        friendship = Friendship.objects.create(
+            from_user=self.sender_profile,
+            to_user=self.recipient_profile,
+            status=Friendship.ACCEPTED,
+        )
+
+        response = self.client.post(
+            reverse("friends:remove_friend", args=[friendship.id])
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(Friendship.objects.filter(id=friendship.id).exists())
+
     def test_friend_search_links_to_friend_requests(self):
         response = self.client.get(reverse("friends:search"))
 

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Friends{% endblock %}
+
+{% block content %}
+  <h1>Friends</h1>
+
+  <form method="get" action="{% url 'friends:friend_requests' %}">
+    <button type="submit">Friend Requests</button>
+  </form>
+  <form method="get" action="{% url 'friends:search' %}">
+    <button type="submit">Search Friends</button>
+  </form>
+
+<h1>Friend List</h1>
+
+  {% if messages %}
+    <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <ul>
+    {% for friendship in friendships %}
+      <li>
+        {% if friendship.from_user == profile %}
+          {{ friendship.to_user.user.username }}
+        {% else %}
+          {{ friendship.from_user.user.username }}
+        {% endif %}
+        <form method="post" action="{% url 'friends:remove_friend' friendship.id %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit">Remove friend</button>
+        </form>
+      </li>
+    {% empty %}
+      <li>Friendless Bum</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{% url 'home' %}">Return to home</a></p>
+{% endblock %}

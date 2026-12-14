@@ -9,6 +9,21 @@ from accounts.models import UserProfile
 # Create your views here.
 
 @login_required
+def friend_list(request):
+    me = get_object_or_404(UserProfile, user=request.user)
+    friendships = (
+        Friendship.objects.filter(status=Friendship.ACCEPTED)
+        .filter(Q(from_user=me) | Q(to_user=me))
+        .select_related("from_user__user", "to_user__user")
+    )
+    return render(
+        request,
+        "friends/list.html",
+        {"friendships": friendships, "profile": me},
+    )
+
+
+@login_required
 def friend_requests(request):
     me = get_object_or_404(UserProfile, user=request.user)
     received = Friendship.objects.filter(
@@ -60,6 +75,22 @@ def cancel_request(request, friendship_id):
     friendship.delete()
     messages.info(request, "Friend request cancelled.")
     return redirect(request.META.get("HTTP_REFERER", "friends:search"))
+
+
+@login_required
+@require_POST
+def remove_friend(request, friendship_id):
+    me = get_object_or_404(UserProfile, user=request.user)
+    friendship = get_object_or_404(
+        Friendship,
+        Q(from_user=me) | Q(to_user=me),
+        id=friendship_id,
+        status=Friendship.ACCEPTED,
+    )
+    friendship.delete()
+    messages.info(request, "Friend removed.")
+    return redirect("friends:list")
+
 
 @login_required
 def search_profiles(request):
