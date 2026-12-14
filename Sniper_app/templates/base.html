@@ -15,7 +15,10 @@
             <a href="{% url 'profile' user.username %}" class="navbutton">My profile</a>
             <a href="{% url 'friends:list' %}"class="navbutton">Friends</a>
             <a href="{% url 'take' %}"class="navbutton">Take a Snipe</a>
-            <a href="{% url 'logout' %}" class="navbutton">Log out</a>
+            <form action="{% url 'logout' %}" method="post" class="navbutton">
+                {% csrf_token %}
+                <button type="submit">Log Out</button>
+            </form>
         </nav>
 
       <main>

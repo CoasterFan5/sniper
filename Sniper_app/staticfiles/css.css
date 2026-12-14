@@ -15,15 +15,16 @@ body{
     height:auto;
     margin-right:20px
 }
+
 .navbutton{
     margin-left: 15px;
-    margin-bottom: 15px;
     color:beige;
     padding:10px 10px 10px 10px;
     border-style:solid;
     border-color:beige;
     border-radius:10px;
     font-family: 'Eurostile', Helvetica;
+    font-size:32px;
 }
 div{
     background-image: linear-gradient(to bottom, beige, beige);
@@ -40,7 +41,8 @@ div{
     align:right
 }
 nav{
-
+    display:flex;
+    align-items:center;
     background-image: linear-gradient(to right, tomato, firebrick);
     color: beige;
     border-radius:10px;
