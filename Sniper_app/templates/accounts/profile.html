@@ -3,6 +3,8 @@
 {% block title %}{{ profile.user.username }}{% endblock %}
 
 {% block content %}
+<p></p>
+<div>
 <h1>{{ profile.user.username }}</h1>
 
 {% if profile.bio %}
@@ -12,7 +14,7 @@
 {% endif %}
 
 <p>Joined {{ profile.user.date_joined|date:"F Y" }}</p>
-
+</div>
 
 {% if user == profile.user %}
   <p>This is your profile. <a href="{% url 'edit_profile' %}">Edit Profile</a></p>
