@@ -5,96 +5,103 @@
     font-style: normal;
     font-display: swap;
 }
-a{
-    color:beige
+
+a {
+    color: beige
 }
-body{
-    color:tomato;
+
+body {
+    color: tomato;
     background-color: beige;
     font-family: "Eurostile", Helvetica, Arial
 }
-div{
+
+div {
     background-color: none;
-    border-style:solid;
-    border-color:orange;
-    border-radius:15px;
+    border-style: solid;
+    border-color: orange;
+    border-radius: 15px;
     padding: 5px 5px 5px 5px
 }
 
-nav{
-    position:sticky;
-    top:0;
-    display:flex;
-    align-items:center;
+nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
     background-image: linear-gradient(to right, tomato, firebrick);
     color: beige;
-    border-radius:10px;
+    border-radius: 10px;
     padding: 15px 25px 15px 25px;
-    font-family:"Comic Sans MS", Helvetica, Arial;
-    border-style:solid;
-    border-color:orange
+    font-family: "Comic Sans MS", Helvetica, Arial;
+    border-style: solid;
+    border-color: orange
 }
 
 
 
-.div2{
+.div2 {
     background-image: none;
-    border-style:solid;
+    border-style: solid;
     border-radius: 10px;
     width: 15%;
-    align:right
+    align: right
 }
-.divsolid{
-    background-color:white;
+
+.divsolid {
+    background-color: white;
     padding: 15px;
-    color:black;
-    border-style:none;
+    color: black;
+    border-style: none;
     border-radius: 10px;
 }
 
-.site-logo{
-    width:clamp(160px,20vw,240px);
-    height:auto;
-    margin-right:20px
+.site-logo {
+    width: clamp(160px, 20vw, 240px);
+    height: auto;
+    margin-right: 20px
 }
 
-.navbutton{
+.navbutton {
     margin-left: 15px;
-    color:beige;
-    padding:10px 10px 10px 10px;
-    border-style:solid;
-    border-color:beige;
-    border-radius:10px;
+    color: beige;
+    padding: 10px 10px 10px 10px;
+    border-style: solid;
+    border-color: beige;
+    border-radius: 10px;
     font-family: 'Eurostile', Helvetica;
-    font-size:24px;
+    font-size: 24px;
 }
-.regbutton{
-    background-color:black;
-    border-style:none;
-    color:beige;
-    border-style:solid;
-    border-color:beige;
-    padding:10px 10px 10px 10px;
-    border-radius:10px
+
+.regbutton {
+    background-color: black;
+    border-style: none;
+    color: beige;
+    border-style: solid;
+    border-color: beige;
+    padding: 10px 10px 10px 10px;
+    border-radius: 10px
 }
-.returnbutton{
+
+.returnbutton {
     margin-top: 25px;
-    background-color:tomato;
-    color:beige;
-    padding:10px 10px 10px 10px;
-    border-style:solid;
-    border-color:orange;
-    border-radius:10px;
+    background-color: tomato;
+    color: beige;
+    padding: 10px 10px 10px 10px;
+    border-style: solid;
+    border-color: orange;
+    border-radius: 10px;
     font-family: 'Eurostile', Helvetica
 }
-.returnbutton2{
+
+.returnbutton2 {
     margin-top: 25px;
-    background-color:tomato;
-    color:beige;
-    padding:10px 10px 10px 10px;
-    border-style:solid;
-    border-color:beige;
-    border-radius:10px;
+    background-color: tomato;
+    color: beige;
+    padding: 10px 10px 10px 10px;
+    border-style: solid;
+    border-color: beige;
+    border-radius: 10px;
     font-family: 'Eurostile', Helvetica
 }
 
@@ -110,14 +117,15 @@ nav{
     overflow: hidden;
     max-width: 500px;
     gap: 1rem;
-    border-style:none;
-    background-color:black;
+    border-style: none;
+    background-color: black;
 }
 
 .snipe {
     img {
         max-width: 100%;
     }
+
     margin: 10px 10px 10px 10px;
     border-style:none;
     overflow: hidden;
@@ -127,13 +135,18 @@ nav{
 .details {
     padding: 0.5rem;
     color: beige;
-    background-color:black
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 0.25rem;
 }
 
-.submit{
-    color:beige;
-    background-color:tomato;
-    border-style:none;
+.submit {
+    color: beige;
+    background-color: tomato;
+    border-style: none;
     font-family: "Eurostile", Helvetica;
-    font-size:24px
+    font-size: 24px
 }

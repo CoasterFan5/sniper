@@ -8,7 +8,17 @@
         <div class="snipe">
             <img src="https://m.coasterfan5.com/items/{{item.image_url}}"/>
             <div class="details">
-                <span>Taken By:</span><a href="/u/{{item.creator.user}}">@{{item.creator.user}}</a>
+                <span class="detailRow">
+                    <span>Taken By: </span><a href="/u/{{item.creator.user}}">@{{item.creator.user}}</a>
+                </span>
+                <span class="detailRow">
+                    <span>Target: </span><a href="/u/{{item.recipient.user}}">@{{item.recipient.user}}</a>
+                </span>
+                <span class="detailRow">
+                    <span>Date: {{item.created}}</span>
+                </span>
+
+
             </div>
         </div>
     {%empty%}
