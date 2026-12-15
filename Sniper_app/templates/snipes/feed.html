@@ -11,6 +11,9 @@
                 <span>Taken By:</span><a href="/u/{{item.creator.user}}">@{{item.creator.user}}</a>
             </div>
         </div>
+    {%empty%}
+        <p>No snipes. Yet...</p>
+        <span>Stay on high alert!</span>
 
     {% endfor %}
 </div>
