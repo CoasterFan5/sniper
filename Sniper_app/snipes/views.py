@@ -3,6 +3,7 @@ from accounts.models import UserProfile
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from friends.models import Friendship
 
 from .models import Snipe
 
@@ -47,18 +48,32 @@ def finishSnipe(request, id):
         return redirect("/")
     if snipe.recipient:
         return redirect("/snipes/take")
-    return render(
-        request=request,
-        template_name="snipes/finish.html",
-    )
+    friends = get_friends(profile)
+    return render(request, "snipes/finish.html", {"items": friends})
+
+
+def get_friends(user: UserProfile):
+    qs1 = Friendship.objects.filter(from_user=user)
+    qs2 = Friendship.objects.filter(to_user=user)
+    friendUsers = []
+
+    for item in qs1:
+        friendUsers.append(item.to_user)
+    for item in qs2:
+        friendUsers.append(item.from_user)
+
+    return friendUsers
 
 
 @login_required
-def search_users(request):
+def get_users(request):
+    profile = get_object_or_404(UserProfile, user=request.user)
     query = request.GET.get("u", "").strip()
-    if query:
-        items = UserProfile.objects.filter(user__username__icontains=query)[:20]
-    else:
-        items = UserProfile.objects.all()[:20]
+    friends = get_friends(profile)
 
-    return render(request, "snipes/partials/users.html", {"items": items})
+    new_friends_list = []
+    for item in friends:
+        if query.lower() in item.user.username.lower():
+            new_friends_list.append(item)
+
+    return render(request, "snipes/partials/users.html", {"items": new_friends_list})
